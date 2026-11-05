@@ -1,0 +1,67 @@
+{
+  "imu_parameter": {
+    "kalman_q": 1,
+    "kalman_r": 16.0,
+    "tiefpass_alpha": 0.2,
+    "komplementaer_alpha": 0.98
+  },
+  "imu_rmse_deg": {
+    "roh_accel": 4.064289708180687,
+    "kalman": 1.8322237355841453,
+    "komplementaer": 0.6758603927485874,
+    "tiefpass": 1.863531405020414
+  },
+  "pid": {
+    "totzeit_0.2": {
+      "kp": 5.04,
+      "ki": 13.263157894736842,
+      "kd": 0.4788,
+      "ueberschwingen_prozent": 56.42755477748289,
+      "ausregelzeit_2prozent_s": 1.87
+    },
+    "totzeit_0.5": {
+      "kp": 2.28,
+      "ki": 2.6358381502890174,
+      "kd": 0.49304999999999993,
+      "ueberschwingen_prozent": 39.443746019434656,
+      "ausregelzeit_2prozent_s": 3.02
+    },
+    "totzeit_0.8": {
+      "kp": 1.5600000000000003,
+      "ki": 1.2093023255813955,
+      "kd": 0.5031000000000001,
+      "ueberschwingen_prozent": 27.682121616980492,
+      "ausregelzeit_2prozent_s": 4.59
+    }
+  },
+  "cartpole": {
+    "wind_intensitaeten": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "episoden_je_punkt": 30,
+    "mittel_zufall": [
+      22.333333333333332,
+      22.9,
+      23.566666666666666,
+      21.733333333333334,
+      20.7,
+      20.366666666666667,
+      20.5
+    ],
+    "mittel_regel": [
+      500.0,
+      470.6,
+      455.6666666666667,
+      460.06666666666666,
+      461.2,
+      469.96666666666664,
+      432.0
+    ]
+  }
+}

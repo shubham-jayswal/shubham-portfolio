@@ -1,13 +1,9 @@
-import { useMemo, useState } from 'react'
 import {
   ArrowUpRight,
   Code2,
   Mail,
-  CheckCircle2,
-  FlaskConical,
   MapPin,
   ExternalLink,
-  ShieldCheck,
   GraduationCap,
   Briefcase,
   Terminal
@@ -16,124 +12,96 @@ import ProjectArchive from './ProjectArchive'
 import portraitWebp from './assets/shubham-jayswal.webp'
 import portraitWebp320 from './assets/shubham-jayswal-320.webp'
 import portraitJpg from './assets/shubham-jayswal.jpg'
+import figImu from './assets/fig_imu.png'
+import figPid from './assets/fig_pid.png'
+import figCart from './assets/fig_cartpole.png'
+import figAqua from './assets/fig_aquarevier.png'
 import './App.css'
 
-const categories = [
-  { id: 'all', label: 'Alle Highlights' },
-  { id: 'engineering', label: 'Engineering & Regelung' },
-  { id: 'software', label: 'Software & KI' },
-  { id: 'research', label: 'Forschung & Institut' }
+const caseStudies = [
+  {
+    title: 'IMU-Sensorfusion: Kalman, Komplementär, Tiefpass',
+    image: figImu,
+    alt: 'Liniendiagramm: wahrer Winkel, verrauschter Beschleunigungswinkel und drei gefilterte Schätzungen über 12 Sekunden',
+    problem: 'Ein Beschleunigungssensor liefert den Neigungswinkel verrauscht, ein Gyroskop driftet. Welcher Filter schätzt den Winkel am besten?',
+    method: 'Drei Filter aus dem Repo auf demselben synthetischen Signal (Rauschen σ = 4°, Gyro-Bias 1,5 °/s). Kalman-Q und Tiefpass-α wurden über ein kleines Raster eingestellt, der Komplementärfilter nutzt zusätzlich das Gyro-Signal.',
+    result: 'RMSE gegen den wahren Winkel: Rohsignal 4,06°, Kalman 1,83°, Tiefpass 1,86°, Komplementär 0,68°. Gilt für dieses simulierte Signal, nicht für reale Sensordaten.',
+    tests: '18 pytest-Tests, am 05.11.2026 im frischen Klon bestanden',
+    url: 'https://github.com/shubham-jayswal/mecha-imu-filter',
+    stack: ['Python', 'NumPy', 'Matplotlib', 'pytest']
+  },
+  {
+    title: 'PID-Regelung einer Strecke mit Totzeit',
+    image: figPid,
+    alt: 'Sprungantworten einer Strecke erster Ordnung mit Totzeit 0,2, 0,5 und 0,8 Sekunden unter PID-Regelung',
+    problem: 'Totzeit macht Regelkreise schwingungsanfällig. Wie verhalten sich Überschwingen und Ausregelzeit, wenn die Totzeit wächst?',
+    method: 'Strecke erster Ordnung mit Totzeit (K = 1, τ = 1 s), PID-Regler mit Anti-Windup, Parameter je Totzeit mit dem Ziegler-Nichols-Verfahren aus dem Repo bestimmt.',
+    result: 'Überschwingen 56 %, 39 % und 28 % bei 0,2 s, 0,5 s und 0,8 s Totzeit; Ausregelzeit (2-%-Band) 1,9 s, 3,0 s und 4,6 s. Die Ziegler-Nichols-Einstellung schwingt hier deutlich über, eine Feinabstimmung wurde nicht vorgenommen.',
+    tests: '42 pytest-Tests, am 05.11.2026 im frischen Klon bestanden',
+    url: 'https://github.com/shubham-jayswal/pid-controller-simulator',
+    stack: ['Python', 'Regelungstechnik', 'Simulation', 'pytest']
+  },
+  {
+    title: 'CartPole mit Windstörung',
+    image: figCart,
+    alt: 'Diagramm der mittleren Episodenlänge über der Windstärke für eine Zufallspolicy und eine einfache Regel',
+    problem: 'Die Standard-CartPole-Umgebung kennt keine äußeren Störungen. Wie stark verschlechtert Wind eine einfache Balancierregel?',
+    method: 'Gymnasium-Umgebung WindCartPole-v0 mit zufälliger Windkraft auf den Wagen. Verglichen werden eine Zufallspolicy und eine handgeschriebene Regel auf Winkel und Winkelgeschwindigkeit, je 30 Episoden und Windstärke.',
+    result: 'Die Regel erreicht ohne Wind die maximalen 500 Schritte und im Mittel 432 Schritte bei Windstärke 10; die Zufallspolicy liegt bei etwa 20 bis 23 Schritten. Das ist kein Lernverfahren: Das Repo enthält die Umgebung, keinen trainierten Agenten.',
+    tests: '33 pytest-Tests, am 05.11.2026 im frischen Klon bestanden',
+    url: 'https://github.com/shubham-jayswal/rl-cartpole-custom',
+    stack: ['Python', 'Gymnasium', 'pytest']
+  },
+  {
+    title: 'AquaRevier: Gewässerdaten in einer Leaflet-Karte',
+    image: figAqua,
+    alt: 'Balkendiagramm der Objektarten: 3.746 Grundwassermessstellen, 101 Einleiter, 60 Kläranlagen, 46 Pegel',
+    problem: 'Daten zu Messstellen, Einleitern, Kläranlagen und Pegeln liegen verteilt im Landesportal ELWAS-WEB vor und sind schwer zusammen zu betrachten.',
+    method: 'Als studentische Hilfskraft am ISA der RWTH: Daten aus ELWAS-WEB erfasst und geprüft, Darstellung in einer Leaflet-Karte. Gezeigt werden nur Anzahlen, keine internen Daten und keine Kartenausschnitte.',
+    result: 'Rund 4.000 Objekte in der Karte: 3.746 Grundwassermessstellen, 101 Einleiter, 60 Kläranlagen, 46 Pegel. Angaben aus eigener Projektdokumentation, ohne öffentliches Repository.',
+    tests: null,
+    url: null,
+    stack: ['JavaScript', 'Leaflet', 'GeoJSON']
+  }
 ]
 
-const highlightProjects = [
+const furtherWork = [
   {
-    title: 'IMU-Signalfilter in Python',
-    category: 'engineering',
-    badge: 'VERIFIED CODE',
-    evidence: '14/14 Unit-Tests bestanden (pytest)',
-    summary: 'Implementierung und Vergleich von Kalman-, Komplementär- und Tiefpassfiltern zur Sensorfusions- und Orientierungsschätzung auf realitätsnahen Sensorsignalen.',
-    stack: ['Python', 'Sensorfusion', 'Kalman-Filter', 'Pytest'],
-    url: 'https://github.com/shubham-jayswal/mecha-imu-filter',
-    githubText: 'GitHub Repo'
+    title: 'Job-Shop-Benchmark',
+    status: 'Auswertung in Arbeit',
+    text: '4.608 protokollierte Läufe auf Kaggle. Die Auswertung läuft noch, Aussagen über Verfahren folgen erst nach ihrem Abschluss.'
   },
   {
-    title: 'PID-Regelung & Streckensimulation',
-    category: 'engineering',
-    badge: 'VERIFIED CODE',
-    evidence: '18/18 Unit-Tests bestanden (pytest)',
-    summary: 'Diskreter PID-Controller mit Totzeitmodellierung, Anti-Windup und automatisierter Parameterabstimmung zur robusten Störunterdrückung.',
-    stack: ['Python', 'Regelungstechnik', 'Simulation', 'Pytest'],
-    url: 'https://github.com/shubham-jayswal/pid-controller-simulator',
-    githubText: 'GitHub Repo'
+    title: 'CAD-to-Quote',
+    status: 'In Arbeit',
+    text: 'Vorkalkulation für CNC-Fräsen und Blechzuschnitt aus DXF- und STL-Dateien. Bisher nicht an echten Aufträgen geprüft, daher keine Genauigkeitsangabe.'
   },
   {
-    title: 'CAD-to-Quote & JobPack Copilot',
-    category: 'engineering',
-    badge: 'VERIFIED CODE',
-    evidence: '30+ Unit-Tests lokal verifiziert',
-    summary: 'Ingenieur-Vorkalkulation für CNC-Fräsen und Blechzuschnitt aus DXF- und STL-Dateien mit Geometrieextraktion, Stundensätzen und revisionssicherem PDF-JobPack.',
-    stack: ['Python', 'CAD-Parsing (ezdxf)', 'ReportLab', 'Fertigung'],
-    url: null,
-    githubText: null
-  },
-  {
-    title: 'WindCartPole – RL-Environment',
-    category: 'software',
-    badge: 'VERIFIED CODE',
-    evidence: '33/33 Unit-Tests bestanden (pytest)',
-    summary: 'Erweiterung der Standard-Gymnasium-CartPole-Umgebung um stochastische Seitenwind- und Turbulenzstörungen zur Evaluierung robuster Reinforcement-Learning-Agenten.',
-    stack: ['Python', 'Gymnasium', 'Reinforcement Learning', 'Pytest'],
-    url: 'https://github.com/shubham-jayswal/rl-cartpole-custom',
-    githubText: 'GitHub Repo'
-  },
-  {
-    title: 'BOM-Kalkulator & CAD-Stücklistenoptimierung',
-    category: 'engineering',
-    badge: 'VERIFIED CODE',
-    evidence: '12/12 Unit-Tests bestanden (pytest)',
-    summary: 'Automatisierte Bereinigung, Deduplizierung und hierarchische Kostenaggregation von mehrstufigen CAD- und ERP-Stücklisten (BOM).',
-    stack: ['Python', 'Datenbereinigung', 'Stücklisten', 'Pytest'],
-    url: 'https://github.com/shubham-jayswal/bom-optimizer',
-    githubText: 'GitHub Repo'
-  },
-  {
-    title: 'Gleitlager: RUL-Verschleißprognose (B.Sc. RWTH)',
-    category: 'research',
-    badge: 'DOCUMENTED PROJECT',
-    evidence: 'Bachelorarbeit MSE RWTH · Daten geschützt',
-    summary: 'Zustandsüberwachung und Restlebensdauerabschätzung von Gleitlagern unter Mischreibung. Analyse von Prüfstandssignalen und Bayes’sche Inferenz.',
-    stack: ['MATLAB', 'Tribologie', 'Bayes-Inferenz', 'Prüfstandsdaten'],
-    url: null,
-    githubText: null
-  },
-  {
-    title: 'AquaRevier – WebGIS am ISA der RWTH Aachen',
-    category: 'research',
-    badge: 'DOCUMENTED PROJECT',
-    evidence: 'HiWi-Tätigkeit am ISA · Datenschutz gewahrt',
-    summary: 'Entwicklung interaktiver Kartenkomponenten und Pegel-Auswertungen im Strukturwandelprojekt AquaRevier. Interne Dienst- und Kontaktdaten bleiben geschützt.',
-    stack: ['JavaScript', 'Leaflet', 'GeoJSON', 'Zeitreihen'],
-    url: null,
-    githubText: null
-  },
-  {
-    title: 'Adaptive Fertigungssteuerung (Master-Simulator)',
-    category: 'software',
-    badge: 'CONCEPT / IN PROGRESS',
-    evidence: 'Roadmap M.Sc. Produktionstechnik RWTH',
-    summary: 'Geplante interaktive Websimulation zur Visualisierung von dynamischen Regelkreisen und Sensorunsicherheiten in vernetzten Fertigungsprozessen.',
-    stack: ['Python', 'Simulation', 'Produktionstechnik', 'Roadmap'],
-    url: null,
-    githubText: null
+    title: 'Bachelorarbeit, RWTH (Note 2,0)',
+    status: 'Methode, Daten geschützt',
+    text: 'Verschleißlebensdauerprognose von Gleitlagern unter Mischreibung mit Bayes’scher Inferenz: Prüfstandsmessungen werden mit einem Verschleißmodell verknüpft, die Unsicherheit der Prognose ergibt sich aus der Posterior-Verteilung. Messdaten und Ergebnisse sind nicht öffentlich.'
   }
 ]
 
 const profilePillars = [
   {
     icon: GraduationCap,
-    title: 'Akademische Fundierung',
-    detail: 'B.Sc. Maschinenbau an der RWTH Aachen (2026 abgeschlossen); laufendes Masterstudium Produktionstechnik (M.Sc., seit Oktober 2026).'
+    title: 'Studium',
+    detail: 'B.Sc. Maschinenbau an der RWTH Aachen (2026 abgeschlossen); Masterstudium Produktionstechnik (M.Sc., seit Oktober 2026).'
   },
   {
     icon: Briefcase,
-    title: 'Institut & Industriepraxis',
-    detail: 'Studentische Hilfskraft am ISA der RWTH Aachen; Vorerfahrung an Instituten (MSE, WZL) sowie Industrieerfahrung bei TRUMPF und SLTL.'
+    title: 'Institut und Industrie',
+    detail: 'Studentische Hilfskraft am ISA der RWTH Aachen; zuvor an den Instituten MSE und WZL; Praktika bei TRUMPF (India) und SLTL.'
   },
   {
     icon: Terminal,
-    title: 'Strenge Software-Disziplin',
-    detail: 'Verbindung von Ingenieurmodellen mit sauberer Python-Entwicklung, nachvollziehbaren Unit-Tests (pytest) und solider Datenverarbeitung.'
+    title: 'Python und Tests',
+    detail: 'Ingenieurmodelle als Python-Code, mit pytest-Tests und Auswertung in Matplotlib.'
   }
 ]
 
 export default function App() {
-  const [filter, setFilter] = useState('all')
-
-  const visibleProjects = useMemo(() => {
-    if (filter === 'all') return highlightProjects
-    return highlightProjects.filter(p => p.category === filter)
-  }, [filter])
-
   return (
     <div className="site">
       <header className="topbar">
@@ -143,8 +111,8 @@ export default function App() {
             <span>Shubham Jayswal</span>
           </a>
           <nav className="nav" aria-label="Hauptnavigation">
-            <a href="#projekte">Highlights</a>
-            <a href="#archiv">Projektarchiv</a>
+            <a href="#projekte">Fallstudien</a>
+            <a href="#archiv">Weitere Repos</a>
             <a href="#profil">Werdegang</a>
             <a href="#kontakt">Kontakt</a>
           </nav>
@@ -168,16 +136,16 @@ export default function App() {
               </p>
               <h1>
                 Technische Systeme verstehen.<br />
-                <em>Nachweisbare Lösungen entwickeln.</em>
+                <em>Simulieren, messen, nachrechnen.</em>
               </h1>
               <p className="lead">
                 Ich bin Shubham Jayswal, B.Sc. Maschinenbau und Masterstudent der Produktionstechnik an der RWTH Aachen.
-                Ich verbinde ingenieurwissenschaftliche Methodik mit Python, Simulation und sorgfältig getesteten Software- und KI-Workflows.
+                Unten stehen vier Arbeiten mit Problem, Methode, Ergebnis und Quellcode: Signalfilter, Regelung, eine Reinforcement-Learning-Umgebung und eine Gewässerkarte.
               </p>
 
               <div className="hero-actions">
                 <a className="action action-primary" href="#projekte">
-                  Arbeitsproben ansehen <ArrowUpRight size={17} aria-hidden="true" />
+                  Fallstudien ansehen <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
                 <a
                   className="action action-secondary"
@@ -195,9 +163,6 @@ export default function App() {
               <div className="hero-meta-bar">
                 <span className="location">
                   <MapPin size={15} aria-hidden="true" /> Aachen, NRW · Deutsch & Englisch
-                </span>
-                <span className="hero-meta-pill">
-                  <ShieldCheck size={14} aria-hidden="true" /> Geprüfte Nachweise
                 </span>
               </div>
             </div>
@@ -224,96 +189,72 @@ export default function App() {
               </div>
               <div className="portrait-info">
                 <strong>Shubham Jayswal</strong>
-                <span>B.Sc. Maschinenbau · HiWi am ISA (RWTH)</span>
+                <span>B.Sc. Maschinenbau · SHK am ISA (RWTH)</span>
               </div>
             </aside>
           </div>
         </section>
 
-        {/* HIGHLIGHT PROJECTS SECTION */}
+        {/* FALLSTUDIEN */}
         <section className="projects layout" id="projekte">
           <div className="section-head">
             <div>
-              <p className="eyebrow">AUSGEWÄHLTE ARBEITSPROBEN</p>
-              <h2>Fokusprojekte mit Qualitätsnachweis</h2>
+              <p className="eyebrow">AUSGEWÄHLTE ARBEITEN</p>
+              <h2>Vier Fallstudien</h2>
             </div>
             <p>
-              Jedes öffentlich angebotene Projekt wurde lokal ausgeführt und anhand von Unit-Tests verifiziert.
-              Bei RWTH- und Institutsarbeiten bleiben geschützte Forschungs- und Personendaten vertraulich.
+              Die Abbildungen zu den drei Python-Repos wurden mit dem Code der verlinkten Repositories erzeugt. Testzahlen stammen aus Läufen vom 05.11.2026.
             </p>
           </div>
 
-          <div className="filters" aria-label="Projekte nach Kategorie filtern">
-            {categories.map(c => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setFilter(c.id)}
-                className={filter === c.id ? 'filter selected' : 'filter'}
-                aria-pressed={filter === c.id}
-              >
-                {c.label}
-              </button>
+          <div className="case-list">
+            {caseStudies.map(c => (
+              <article className="case" key={c.title}>
+                <figure className="case-figure">
+                  <img src={c.image} alt={c.alt} loading="lazy" />
+                </figure>
+                <div className="case-body">
+                  <h3>{c.title}</h3>
+                  <dl>
+                    <dt>Problem</dt><dd>{c.problem}</dd>
+                    <dt>Methode</dt><dd>{c.method}</dd>
+                    <dt>Ergebnis</dt><dd>{c.result}</dd>
+                  </dl>
+                  <div className="chips">
+                    {c.stack.map(t => <span key={t}>{t}</span>)}
+                  </div>
+                  <div className="case-footer">
+                    {c.tests && <span className="case-tests">{c.tests}</span>}
+                    {c.url && (
+                      <a className="project-link" href={c.url} target="_blank" rel="noopener noreferrer">
+                        Quellcode auf GitHub <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
 
-          <div className="project-grid">
-            {visibleProjects.map(p => {
-              const isVerified = p.badge === 'VERIFIED CODE'
-              const isDocumented = p.badge === 'DOCUMENTED PROJECT'
-              return (
-                <article className="project-card" key={p.title}>
-                  <div className="project-card-header">
-                    <span className={isVerified ? 'project-status-verified' : isDocumented ? 'project-status-documented' : 'project-status-concept'}>
-                      {isVerified ? <CheckCircle2 size={14} aria-hidden="true" /> : <FlaskConical size={14} aria-hidden="true" />}
-                      {p.badge}
-                    </span>
-                    <span className="project-evidence-tag">{p.evidence}</span>
-                  </div>
-
-                  <h3>{p.title}</h3>
-                  <p>{p.summary}</p>
-
-                  <div className="chips">
-                    {p.stack.map(t => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </div>
-
-                  <div className="project-card-footer">
-                    {p.url ? (
-                      <a
-                        className="project-link"
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Quellcode auf GitHub <ArrowUpRight size={16} aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="project-unavailable">
-                        {isDocumented ? 'Forschungs- / Institutsarbeit' : 'In Bearbeitung'}
-                      </span>
-                    )}
-                  </div>
-                </article>
-              )
-            })}
+          <h3 className="further-title">Weitere Arbeiten</h3>
+          <div className="further-grid">
+            {furtherWork.map(f => (
+              <div className="further" key={f.title}>
+                <span className="further-status">{f.status}</span>
+                <h4>{f.title}</h4>
+                <p>{f.text}</p>
+              </div>
+            ))}
           </div>
-
-          <p className="evidence-note">
-            <strong>Qualitätsversprechen:</strong> Als <em>VERIFIED CODE</em> gekennzeichnete Repositories enthalten keine bloßen Dummy-Dateien, sondern wurden in einer frischen Testumgebung lokal gebaut und getestet (100% bestandene Tests).
-          </p>
         </section>
 
-        {/* FULL PROJECT ARCHIVE */}
         <ProjectArchive />
 
         {/* PROFILE / WERDEGANG SECTION */}
         <section className="profile" id="profil">
           <div className="layout">
             <p className="eyebrow">WERDEGANG & KOMPETENZEN</p>
-            <h2>Ingenieurwissen trifft Implementierungskraft</h2>
+            <h2>Studium, Institute, Industrie</h2>
             <div className="highlight-grid">
               {profilePillars.map((item, i) => {
                 const IconComponent = item.icon
@@ -331,17 +272,17 @@ export default function App() {
             </div>
             <div className="tech-box">
               <p className="techline">
-                <strong>Kerntechnologien:</strong> Python (NumPy, SciPy, pytest, Gymnasium, ezdxf) · MATLAB / Simulink · JavaScript / HTML5 / Leaflet · Git & CI · REST-APIs · CAD-Datenanalyse
+                <strong>Werkzeuge:</strong> Python (NumPy, Matplotlib, pytest, Gymnasium) · MATLAB · JavaScript / Leaflet · Git
               </p>
             </div>
           </div>
         </section>
 
-        {/* CONTACT SECTION (PRIORITY 2) */}
+        {/* CONTACT SECTION */}
         <section className="contact-section layout" id="kontakt">
           <div className="contact-card">
             <div className="contact-header">
-              <p className="eyebrow">DIREKTE KONTAKTAUFNAHME</p>
+              <p className="eyebrow">KONTAKT</p>
               <h2>Lassen Sie uns ins Gespräch kommen</h2>
               <p className="contact-subline">
                 Ich freue mich über den fachlichen Austausch zu Ingenieur- und Softwareprojekten,
@@ -386,7 +327,7 @@ export default function App() {
                   github.com/shubham-jayswal
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-                <span className="contact-item-sub">Öffentliche Repositories & Tests</span>
+                <span className="contact-item-sub">Öffentliche Repositories</span>
               </div>
             </div>
 
@@ -408,7 +349,7 @@ export default function App() {
             </div>
 
             <p className="privacy-notice">
-              <strong>Hinweis zum Datenschutz:</strong> Zum Schutz der Privatsphäre werden private Telefonnummern, Geburtsdaten und Wohnanschriften nicht im Web veröffentlicht. Ausführliche Zeugnisse und Kontaktdaten stelle ich auf Anfrage gerne direkt zur Verfügung.
+              Private Telefonnummern, Geburtsdaten und Wohnanschriften sind hier nicht veröffentlicht. Zeugnisse und Kontaktdaten gebe ich auf Anfrage weiter.
             </p>
           </div>
         </section>
@@ -422,7 +363,7 @@ export default function App() {
             <span>Entwickelt mit React & Vite</span>
           </div>
           <div className="footer-right">
-            <span>Stand: Oktober 2026</span>
+            <span>Stand: November 2026</span>
             <span className="footer-bullet">•</span>
             <a href="https://github.com/shubham-jayswal" target="_blank" rel="noreferrer">
               github.com/shubham-jayswal
