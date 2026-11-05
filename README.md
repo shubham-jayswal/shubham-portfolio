@@ -6,22 +6,24 @@ Quellcode der Portfolio-Webseite: https://shubham-jayswal.github.io/shubham-port
 
 ## Inhalt der Seite
 
-Vier Fallstudien mit Problem, Methode, Ergebnis, Abbildung und Quellcode-Link:
+Sieben Fallstudien mit Problem, Methode, Ergebnis und Abbildung:
 
-| Fallstudie | Repository | Tests (pytest, frischer Klon, 05.11.2026) |
+| Fallstudie | Quelle | Tests (pytest, frischer Klon, 05.11.2026) |
 | --- | --- | --- |
 | IMU-Sensorfusion: Kalman, Komplementär, Tiefpass | [mecha-imu-filter](https://github.com/shubham-jayswal/mecha-imu-filter) | 18 bestanden |
-| PID-Regelung einer Strecke mit Totzeit | [pid-controller-simulator](https://github.com/shubham-jayswal/pid-controller-simulator) | 42 bestanden |
-| CartPole mit Windstörung | [rl-cartpole-custom](https://github.com/shubham-jayswal/rl-cartpole-custom) | 33 bestanden |
-| AquaRevier: Gewässerdaten in einer Leaflet-Karte (ISA, RWTH) | kein öffentliches Repository | – |
-
-Außerdem als Kurzbeschreibung: Job-Shop-Benchmark und CAD-to-Quote (beide in Arbeit, ohne Ergebnisbehauptung) sowie die Bachelorarbeit als Methodenbeschreibung ohne Daten.
+| PID-Regelung mit Totzeit, mit Live-Demo im Browser | [pid-controller-simulator](https://github.com/shubham-jayswal/pid-controller-simulator) | 42 bestanden |
+| CartPole mit Windstörung, mit Q-Learning-Lernkurve | [rl-cartpole-custom](https://github.com/shubham-jayswal/rl-cartpole-custom) | 33 bestanden |
+| CAD-to-Quote: Vorkalkulation aus DXF (in Arbeit) | nicht öffentlich | – |
+| AquaRevier: Gewässerdaten in einer Leaflet-Karte (ISA, RWTH) | nicht öffentlich | – |
+| Bachelorarbeit: Restlebensdauer mit Bayes'scher Inferenz | Daten geschützt, Methodenillustration | – |
+| Job-Shop-Scheduling (Benchmark in Auswertung) | FT06-Illustration | – |
 
 ## Was die Abbildungen zeigen
 
-- Die Plots entstehen mit `figures/make_figures.py` aus den Modulen der drei Repositories (feste Zufallswerte, Laufzeit wenige Sekunden). Kennzahlen stehen in `figures/metrics.json`.
-- Das IMU-Signal ist synthetisch, nicht aus Messdaten.
-- Die CartPole-Regel ist eine handgeschriebene Regel, kein gelernter Agent. Das Repository enthält keinen Trainingscode.
+- `figures/make_figures.py` und `figures/make_figures2.py` erzeugen die Plots (feste Zufallswerte, Laufzeit Sekunden bis wenige Minuten). Kennzahlen: `figures/metrics.json`, `figures/metrics2.json`.
+- IMU-Signal, Bayes-Bild und FT06-Gantt sind synthetisch bzw. Illustrationen, keine Mess- oder Benchmark-Ergebnisse.
+- Die Q-Learning-Kurve stammt aus einem Skript dieses Repos (ein Seed), nicht aus dem CartPole-Repo.
+- Die PID-Demo (`src/pidSim.js`) ist ein JavaScript-Nachbau von `pid.py`; `node figures/check_pid_js.mjs` vergleicht ihn mit der Python-Simulation (`figures/pid_reference.json`).
 - AquaRevier zeigt nur Objektanzahlen aus den eigenen Projektunterlagen. Interne Daten und Karten bleiben vertraulich.
 
 ## Lokal starten
