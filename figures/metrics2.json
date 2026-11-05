@@ -1,0 +1,37 @@
+{
+  "qlearning": {
+    "wind_0": {
+      "letzte_100_train_mittel": 366.46,
+      "greedy_eval_30_episoden": 500.0
+    },
+    "wind_5": {
+      "letzte_100_train_mittel": 281.31,
+      "greedy_eval_30_episoden": 299.6333333333333
+    }
+  },
+  "cad": {
+    "analyzer_cut_length_mm": 510.8,
+    "hand_nachgerechnet_mm": 510.79644737231007,
+    "holes": 3,
+    "dim": [
+      120.0,
+      60.0,
+      3.0
+    ],
+    "weight_g": 58.32,
+    "unit_cost": 5.31,
+    "confidence": "HIGH"
+  },
+  "bayes": {
+    "n_messpunkte": 12,
+    "rul_median_h": 98.65301262205287,
+    "rul_p5_h": 89.11857663835701,
+    "rul_p95_h": 112.03021620213599,
+    "wahre_rate": 0.35
+  },
+  "ft06": {
+    "status": "OPTIMAL",
+    "makespan": 55,
+    "bekanntes_optimum": 55
+  }
+}

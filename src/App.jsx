@@ -16,13 +16,17 @@ import figImu from './assets/fig_imu.png'
 import figPid from './assets/fig_pid.png'
 import figCart from './assets/fig_cartpole.png'
 import figAqua from './assets/fig_aquarevier.png'
+import figQ from './assets/fig_qlearning.png'
+import figCad from './assets/fig_cad.png'
+import figBayes from './assets/fig_bayes.png'
+import figJssp from './assets/fig_jssp.png'
+import PidDemo from './PidDemo'
 import './App.css'
 
 const caseStudies = [
   {
     title: 'IMU-Sensorfusion: Kalman, Komplementär, Tiefpass',
-    image: figImu,
-    alt: 'Liniendiagramm: wahrer Winkel, verrauschter Beschleunigungswinkel und drei gefilterte Schätzungen über 12 Sekunden',
+    images: [[figImu, 'Liniendiagramm: wahrer Winkel, verrauschter Beschleunigungswinkel und drei gefilterte Schätzungen über 12 Sekunden']],
     problem: 'Ein Beschleunigungssensor liefert den Neigungswinkel verrauscht, ein Gyroskop driftet. Welcher Filter schätzt den Winkel am besten?',
     method: 'Drei Filter aus dem Repo auf demselben synthetischen Signal (Rauschen σ = 4°, Gyro-Bias 1,5 °/s). Kalman-Q und Tiefpass-α wurden über ein kleines Raster eingestellt, der Komplementärfilter nutzt zusätzlich das Gyro-Signal.',
     result: 'RMSE gegen den wahren Winkel: Rohsignal 4,06°, Kalman 1,83°, Tiefpass 1,86°, Komplementär 0,68°. Gilt für dieses simulierte Signal, nicht für reale Sensordaten.',
@@ -32,8 +36,8 @@ const caseStudies = [
   },
   {
     title: 'PID-Regelung einer Strecke mit Totzeit',
-    image: figPid,
-    alt: 'Sprungantworten einer Strecke erster Ordnung mit Totzeit 0,2, 0,5 und 0,8 Sekunden unter PID-Regelung',
+    demo: true,
+    images: [[figPid, 'Sprungantworten einer Strecke erster Ordnung mit Totzeit 0,2, 0,5 und 0,8 Sekunden unter PID-Regelung']],
     problem: 'Totzeit macht Regelkreise schwingungsanfällig. Wie verhalten sich Überschwingen und Ausregelzeit, wenn die Totzeit wächst?',
     method: 'Strecke erster Ordnung mit Totzeit (K = 1, τ = 1 s), PID-Regler mit Anti-Windup, Parameter je Totzeit mit dem Ziegler-Nichols-Verfahren aus dem Repo bestimmt.',
     result: 'Überschwingen 56 %, 39 % und 28 % bei 0,2 s, 0,5 s und 0,8 s Totzeit; Ausregelzeit (2-%-Band) 1,9 s, 3,0 s und 4,6 s. Die Ziegler-Nichols-Einstellung schwingt hier deutlich über, eine Feinabstimmung wurde nicht vorgenommen.',
@@ -43,43 +47,53 @@ const caseStudies = [
   },
   {
     title: 'CartPole mit Windstörung',
-    image: figCart,
-    alt: 'Diagramm der mittleren Episodenlänge über der Windstärke für eine Zufallspolicy und eine einfache Regel',
+    images: [[figCart, 'Diagramm der mittleren Episodenlänge über der Windstärke für eine Zufallspolicy und eine einfache Regel'], [figQ, 'Lernkurve von tabellarischem Q-Learning auf WindCartPole bei Windstärke 0 und 5']],
     problem: 'Die Standard-CartPole-Umgebung kennt keine äußeren Störungen. Wie stark verschlechtert Wind eine einfache Balancierregel?',
     method: 'Gymnasium-Umgebung WindCartPole-v0 mit zufälliger Windkraft auf den Wagen. Verglichen werden eine Zufallspolicy und eine handgeschriebene Regel auf Winkel und Winkelgeschwindigkeit, je 30 Episoden und Windstärke.',
-    result: 'Die Regel erreicht ohne Wind die maximalen 500 Schritte und im Mittel 432 Schritte bei Windstärke 10; die Zufallspolicy liegt bei etwa 20 bis 23 Schritten. Das ist kein Lernverfahren: Das Repo enthält die Umgebung, keinen trainierten Agenten.',
+    result: 'Die Regel erreicht ohne Wind die maximalen 500 Schritte und im Mittel 432 Schritte bei Windstärke 10; die Zufallspolicy liegt bei etwa 20 bis 23 Schritten. Zusätzlich lernt ein tabellarisches Q-Learning (3.000 Episoden, ein Seed) auf der Umgebung: Die Lernkurve steigt, bleibt aber instabil. Die greedy Policy am Ende erreicht bei Wind 0 im Mittel 500 Schritte (30 Episoden), bei Wind 5 etwa 300. Das Q-Learning-Skript liegt in diesem Portfolio-Repo (figures/), nicht im CartPole-Repo.',
     tests: '33 pytest-Tests, am 05.11.2026 im frischen Klon bestanden',
     url: 'https://github.com/shubham-jayswal/rl-cartpole-custom',
     stack: ['Python', 'Gymnasium', 'pytest']
   },
   {
+    title: 'CAD-to-Quote: Vorkalkulation aus DXF',
+    images: [[figCad, 'Zeichnung eines Rechteckblechs 120 mal 60 mm mit drei Bohrungen, bemaßt']],
+    problem: 'Angebote für Laserzuschnitt und Frästeile werden von Hand aus Zeichnungen kalkuliert. Geometriekennwerte lassen sich aus der CAD-Datei auslesen.',
+    method: 'Python-Analyzer liest DXF-Dateien (ezdxf), bestimmt Schnittlänge, Bohrungen, Maße und Gewicht und leitet daraus eine Kostenschätzung ab. Gezeigt ist ein selbst erzeugtes Beispielblech 120 × 60 × 3 mm Alu 6061.',
+    result: 'Der Analyzer liefert 510,8 mm Schnittlänge und 3 Bohrungen; von Hand nachgerechnet: 2·(120+60) + 3·π·16 = 510,8 mm. Die Kostenschätzung (5,31 € je Stück bei 10 Stück) nutzt Beispiel-Stundensätze und ist nicht an echten Aufträgen geprüft; eine Genauigkeit wird nicht behauptet. Projekt in Arbeit, Repository nicht öffentlich.',
+    tests: null,
+    url: null,
+    stack: ['Python', 'ezdxf', 'Fertigung']
+  },
+  {
     title: 'AquaRevier: Gewässerdaten in einer Leaflet-Karte',
-    image: figAqua,
-    alt: 'Balkendiagramm der Objektarten: 3.746 Grundwassermessstellen, 101 Einleiter, 60 Kläranlagen, 46 Pegel',
+    images: [[figAqua, 'Balkendiagramm der Objektarten: 3.746 Grundwassermessstellen, 101 Einleiter, 60 Kläranlagen, 46 Pegel']],
     problem: 'Daten zu Messstellen, Einleitern, Kläranlagen und Pegeln liegen verteilt im Landesportal ELWAS-WEB vor und sind schwer zusammen zu betrachten.',
     method: 'Als studentische Hilfskraft am ISA der RWTH: Daten aus ELWAS-WEB erfasst und geprüft, Darstellung in einer Leaflet-Karte. Gezeigt werden nur Anzahlen, keine internen Daten und keine Kartenausschnitte.',
     result: 'Rund 4.000 Objekte in der Karte: 3.746 Grundwassermessstellen, 101 Einleiter, 60 Kläranlagen, 46 Pegel. Angaben aus eigener Projektdokumentation, ohne öffentliches Repository.',
     tests: null,
     url: null,
     stack: ['JavaScript', 'Leaflet', 'GeoJSON']
-  }
-]
-
-const furtherWork = [
-  {
-    title: 'Job-Shop-Benchmark',
-    status: 'Auswertung in Arbeit',
-    text: '4.608 protokollierte Läufe auf Kaggle. Die Auswertung läuft noch, Aussagen über Verfahren folgen erst nach ihrem Abschluss.'
   },
   {
-    title: 'CAD-to-Quote',
-    status: 'In Arbeit',
-    text: 'Vorkalkulation für CNC-Fräsen und Blechzuschnitt aus DXF- und STL-Dateien. Bisher nicht an echten Aufträgen geprüft, daher keine Genauigkeitsangabe.'
+    title: 'Bachelorarbeit: Restlebensdauer mit Bayes’scher Inferenz',
+    images: [[figBayes, 'Links: synthetische Verschleißmessung mit Prognosegeraden, rechts: Verteilung der Restlebensdauer']],
+    problem: 'Gleitlager unter Mischreibung verschleißen unregelmäßig. Wann ist eine Verschleißgrenze erreicht, und wie sicher ist diese Aussage?',
+    method: 'Die Bachelorarbeit (RWTH, Note 2,0) verknüpft Prüfstandsmessungen über Bayes’sche Inferenz mit einem Verschleißmodell; die Prognose ist eine Verteilung statt eines Einzelwerts. Messdaten und Ergebnisse der Arbeit sind nicht öffentlich. Die Abbildung zeigt das Prinzip mit einem einfachen linearen Modell und synthetischen Daten, nicht die Daten oder das Modell der Arbeit.',
+    result: 'Illustration: Aus 12 synthetischen Messpunkten ergibt sich ein Median von 99 h Restlebensdauer mit 90-%-Intervall 89 bis 112 h (wahre Rate des Datengenerators: 0,35 µm/h, Grenze 50 µm).',
+    tests: null,
+    url: null,
+    stack: ['Python', 'Bayes-Inferenz', 'Tribologie']
   },
   {
-    title: 'Bachelorarbeit, RWTH (Note 2,0)',
-    status: 'Methode, Daten geschützt',
-    text: 'Verschleißlebensdauerprognose von Gleitlagern unter Mischreibung mit Bayes’scher Inferenz: Prüfstandsmessungen werden mit einem Verschleißmodell verknüpft, die Unsicherheit der Prognose ergibt sich aus der Posterior-Verteilung. Messdaten und Ergebnisse sind nicht öffentlich.'
+    title: 'Job-Shop-Scheduling: Problem und Benchmark',
+    images: [[figJssp, 'Gantt-Diagramm der Beispielinstanz FT06 mit sechs Aufträgen auf sechs Maschinen']],
+    problem: 'Beim Job-Shop-Problem müssen Aufträge mit fester Maschinenreihenfolge so eingeplant werden, dass die Gesamtdauer (Makespan) klein bleibt. Es gibt viele Lösungsverfahren; unklar ist, wann welches taugt.',
+    method: 'Im Masterprojekt wird ein Benchmark mit 4.608 protokollierten Läufen auf Kaggle ausgewertet. Die Auswertung ist nicht abgeschlossen, deshalb zeigt die Seite kein Verfahrensergebnis. Die Abbildung ist eine Illustration: klassische Instanz FT06 (Fisher/Thompson), mit CP-SAT gelöst.',
+    result: 'FT06: Makespan 55, von CP-SAT als optimal bewiesen; das entspricht dem bekannten Optimum der Instanz. Das ist ein Funktionstest des Aufbaus, kein Ergebnis des Benchmarks.',
+    tests: null,
+    url: null,
+    stack: ['Python', 'OR-Tools CP-SAT', 'Scheduling']
   }
 ]
 
@@ -140,7 +154,7 @@ export default function App() {
               </h1>
               <p className="lead">
                 Ich bin Shubham Jayswal, B.Sc. Maschinenbau und Masterstudent der Produktionstechnik an der RWTH Aachen.
-                Unten stehen vier Arbeiten mit Problem, Methode, Ergebnis und Quellcode: Signalfilter, Regelung, eine Reinforcement-Learning-Umgebung und eine Gewässerkarte.
+                Unten stehen sieben Arbeiten mit Problem, Methode und Ergebnis: Signalfilter, Regelung mit Live-Demo, Reinforcement Learning, CAD-Kalkulation, Gewässerdaten, Bachelorarbeit und Job-Shop-Scheduling.
               </p>
 
               <div className="hero-actions">
@@ -200,19 +214,24 @@ export default function App() {
           <div className="section-head">
             <div>
               <p className="eyebrow">AUSGEWÄHLTE ARBEITEN</p>
-              <h2>Vier Fallstudien</h2>
+              <h2>Fallstudien</h2>
             </div>
             <p>
-              Die Abbildungen zu den drei Python-Repos wurden mit dem Code der verlinkten Repositories erzeugt. Testzahlen stammen aus Läufen vom 05.11.2026.
+              Abbildungen und Zahlen stammen aus Läufen vom 05.11.2026; Skripte und Rohwerte liegen im Portfolio-Repo unter figures/. Wo eine Abbildung nur das Prinzip zeigt, steht es dabei.
             </p>
           </div>
 
           <div className="case-list">
             {caseStudies.map(c => (
               <article className="case" key={c.title}>
-                <figure className="case-figure">
-                  <img src={c.image} alt={c.alt} loading="lazy" />
-                </figure>
+                <div className="case-figures">
+                  {c.images.map(([src, alt]) => (
+                    <figure className="case-figure" key={alt}>
+                      <img src={src} alt={alt} loading="lazy" />
+                    </figure>
+                  ))}
+                  {c.demo && <PidDemo />}
+                </div>
                 <div className="case-body">
                   <h3>{c.title}</h3>
                   <dl>
@@ -233,17 +252,6 @@ export default function App() {
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
-
-          <h3 className="further-title">Weitere Arbeiten</h3>
-          <div className="further-grid">
-            {furtherWork.map(f => (
-              <div className="further" key={f.title}>
-                <span className="further-status">{f.status}</span>
-                <h4>{f.title}</h4>
-                <p>{f.text}</p>
-              </div>
             ))}
           </div>
         </section>

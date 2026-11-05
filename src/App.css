@@ -870,3 +870,13 @@ h1 em {
   .case { grid-template-columns: 1fr; padding: 18px; }
   .further-grid { grid-template-columns: 1fr; }
 }
+
+.case-figures { display: flex; flex-direction: column; gap: 14px; align-self: start; min-width: 0; }
+.pid-demo { background: #f6fafb; border: 1px solid #d8e5e8; border-radius: 10px; padding: 14px; }
+.pid-demo-title { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #0b5c87; }
+.pid-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.pid-demo svg { width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.pid-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 10px; font-size: 12px; }
+.pid-sliders label { display: flex; flex-direction: column; gap: 2px; }
+.pid-sliders input { width: 100%; }
+.pid-readout { font-size: 12px; line-height: 1.5; margin: 10px 0 0; color: #33505f; }
