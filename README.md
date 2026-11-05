@@ -1,47 +1,38 @@
 # Shubham Jayswal · Engineering & Software Portfolio
 
-**B.Sc. Maschinenbau, RWTH Aachen (abgeschlossen 2026)** · **M.Sc. Produktionstechnik (seit 10/2026)** · Aachen
+B.Sc. Maschinenbau, RWTH Aachen (abgeschlossen 2026) · M.Sc. Produktionstechnik (seit 10/2026) · Aachen
 
-Dieses Repository enthält den Quellcode meiner [Portfolio-Webseite](https://shubham-jayswal.github.io/shubham-portfolio/). Die öffentliche Darstellung unterscheidet strikt zwischen **Codebeispielen**, **experimenteller Forschung** und **Hochschul-/Institutsarbeiten ohne veröffentlichte Rohdaten**.
+Quellcode der Portfolio-Webseite: https://shubham-jayswal.github.io/shubham-portfolio/
 
-## Vorzeigbarer öffentlicher Code
+## Inhalt der Seite
 
-| Beispiel | Im Repository vorhanden | Link |
+Vier Fallstudien mit Problem, Methode, Ergebnis, Abbildung und Quellcode-Link:
+
+| Fallstudie | Repository | Tests (pytest, frischer Klon, 05.11.2026) |
 | --- | --- | --- |
-| IMU-Signalverarbeitung | Python-Filter, Konfiguration, Unit-Testdateien | [mecha-imu-filter](https://github.com/shubham-jayswal/mecha-imu-filter) |
-| PID-Regelung | PID-Controller, Strecke/Simulation, Testskripte | [pid-controller-simulator](https://github.com/shubham-jayswal/pid-controller-simulator) |
-| Reinforcement Learning | Gymnasium-CartPole-Umgebung mit Windstörungen, Testdateien | [rl-cartpole-custom](https://github.com/shubham-jayswal/rl-cartpole-custom) |
-| Ökolopoly (experimentell) | RL-/Simulationsskripte und Evaluationsskripte | [Oekolopoly_Evo12](https://github.com/shubham-jayswal/Oekolopoly_Evo12) |
+| IMU-Sensorfusion: Kalman, Komplementär, Tiefpass | [mecha-imu-filter](https://github.com/shubham-jayswal/mecha-imu-filter) | 18 bestanden |
+| PID-Regelung einer Strecke mit Totzeit | [pid-controller-simulator](https://github.com/shubham-jayswal/pid-controller-simulator) | 42 bestanden |
+| CartPole mit Windstörung | [rl-cartpole-custom](https://github.com/shubham-jayswal/rl-cartpole-custom) | 33 bestanden |
+| AquaRevier: Gewässerdaten in einer Leaflet-Karte (ISA, RWTH) | kein öffentliches Repository | – |
 
-**Hinweis:** Code ist vorhanden; Tests oder Leistungsangaben der Repositories wurden hier **nicht unabhängig ausgeführt oder bestätigt**. Die Links führen bewusst nicht zu Repositories, die nur aus einer Ankündigungs-README bestehen.
+Außerdem als Kurzbeschreibung: Job-Shop-Benchmark und CAD-to-Quote (beide in Arbeit, ohne Ergebnisbehauptung) sowie die Bachelorarbeit als Methodenbeschreibung ohne Daten.
 
-## Weitere ausgewählte Arbeiten
+## Was die Abbildungen zeigen
 
-- **Gleitlager-Bachelorarbeit (Note 2,0):** Verschleißlebensdauerprognose unter Mischreibung mittels Bayes'scher Inferenz, MATLAB- und Sensordatenanalyse.
-- **ISA / RWTH Aachen:** Technische Datenintegration und Web-/Geodatenvisualisierung mit HTML, JavaScript und Leaflet, seit 07/2026.
-- **MSE / WZL:** Gleitlager-Versuchstechnik, Schwingungsmesstechnik, Frequenzgänge und Messdatenauswertung.
-- **DED-Arc-Projektarbeit:** Modellgestützte Optimierung der Lagenauftragsgenauigkeit in der additiven Fertigung.
-- **NASIM:** Langjährige Simulations-Zeitreihen strukturiert aufbereitet und auf Plausibilität geprüft.
-- **Industrial Optimization:** Laufende Forschung zu reproduzierbaren Scheduling-/Solver-Vergleichen.
+- Die Plots entstehen mit `figures/make_figures.py` aus den Modulen der drei Repositories (feste Zufallswerte, Laufzeit wenige Sekunden). Kennzahlen stehen in `figures/metrics.json`.
+- Das IMU-Signal ist synthetisch, nicht aus Messdaten.
+- Die CartPole-Regel ist eine handgeschriebene Regel, kein gelernter Agent. Das Repository enthält keinen Trainingscode.
+- AquaRevier zeigt nur Objektanzahlen aus den eigenen Projektunterlagen. Interne Daten und Karten bleiben vertraulich.
 
-Zu diesen Arbeiten werden **keine vertraulichen Rohdaten, internen Karten, Zugangsdaten oder unveröffentlichten Institutsergebnisse** bereitgestellt.
-
-## Portfolio lokal starten
+## Lokal starten
 
 Voraussetzung: Node.js und npm.
 
-\`\`\`bash
+```bash
 npm ci
 npm run dev
-\`\`\`
+```
 
-Für den statischen Build: \`npm run build\`. Vite baut die Seite in \`dist/\`, und das Repository ist für den Unterpfad \`/shubham-portfolio/\` konfiguriert.
-
-## Transparenz und Nachweise
-
-- Keine pauschalen Behauptungen über produktiven Unternehmenseinsatz, veröffentlichte Forschungsarbeiten oder garantierte Leistungssteigerungen.
-- Projektergebnisse aus Repositories sind als selbst berichtete Angaben zu verstehen, sofern keine unabhängigen Nachweise vorliegen.
-- Testdateien sind keine Bestätigung, dass sämtliche Tests aktuell erfolgreich laufen.
-- Der Weg von **Aufgabe → eigene Umsetzung → nachvollziehbarer Nachweis** soll pro Arbeitsprobe sichtbar sein.
+Statischer Build: `npm run build`. Vite baut in `dist/`; die Seite ist für den Unterpfad `/shubham-portfolio/` konfiguriert.
 
 **Kontakt:** [jayswalshubham13@gmail.com](mailto:jayswalshubham13@gmail.com) · [GitHub-Profil](https://github.com/shubham-jayswal)
